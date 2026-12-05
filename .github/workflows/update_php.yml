@@ -13,16 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     environment: Contabo VPS relevant
     steps:
+      - name: Retrieve latest SPC v3 subversion
+        run: echo "SPC_V3_VERSION=$(curl -fsSL https://dl.static-php.dev/v3/spc-bin/LATEST_VERSION.txt)" >> $GITHUB_ENV
       - name: Retrieve latest spc binary
-        run:  curl -Lo spc https://dl.static-php.dev/static-php-cli/spc-bin/nightly/spc-linux-x86_64
+        run:  curl -Lo spc "https://dl.static-php.dev/v3/spc-bin/${SPC_V3_VERSION}/spc-linux-x86_64"
       - name: Allow execution of spc binary
         run: sudo chmod a+x spc
-      - name: Download defined PHP setup
-        run: ./spc download --with-php=$PHP_VERSION --for-extensions "$PHP_EXTENSIONS"
-      - name: Ensure native dependencies are ready for the build
-        run: ./spc doctor
       - name: Build defined PHP setup
-        run: ./spc build --build-cli "$PHP_EXTENSIONS" --with-libs="$PHP_LIBRARIES"
+        run: ./spc build:php-cli "$PHP_EXTENSIONS" --with-packages="$PHP_LIBRARIES"
       - name: Push built PHP binary to host
         uses: appleboy/scp-action@master
         with:
