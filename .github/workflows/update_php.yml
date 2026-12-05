@@ -3,7 +3,7 @@ name: update_php
 on: workflow_dispatch
 
 env:
-  PHP_VERSION: 8.5
+  PHP_VERSION: 8.6
   PHP_EXTENSIONS: curl,dom,ds,filter,gd,gmp,iconv,intl,mbregex,mbstring,openssl,phar,simplexml,sockets,sqlite3,tokenizer,uv,xml,xmlwriter,zlib
   PHP_LIBRARIES: freetype
   SERVICE_USERNAME: bots
