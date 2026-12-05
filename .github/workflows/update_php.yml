@@ -22,7 +22,7 @@ jobs:
       - name: Ensure healthy environment for spc build
         run: ./spc doctor
       - name: Build defined PHP setup
-        run: ./spc build:php-cli "$PHP_EXTENSIONS" --with-packages="$PHP_LIBRARIES"
+        run: ./spc build:php-cli "$PHP_EXTENSIONS" --dl-with-php="$PHP_VERSION" --with-packages="$PHP_LIBRARIES"
       - name: Push built PHP binary to host
         uses: appleboy/scp-action@master
         with:
