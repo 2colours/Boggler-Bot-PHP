@@ -19,6 +19,8 @@ jobs:
         run:  curl -Lo spc "https://dl.static-php.dev/v3/spc-bin/${SPC_V3_VERSION}/spc-linux-x86_64"
       - name: Allow execution of spc binary
         run: sudo chmod a+x spc
+      - name: Ensure healthy environment for spc build
+        run: ./spc doctor
       - name: Build defined PHP setup
         run: ./spc build:php-cli "$PHP_EXTENSIONS" --with-packages="$PHP_LIBRARIES"
       - name: Push built PHP binary to host
