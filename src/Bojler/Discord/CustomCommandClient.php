@@ -143,7 +143,7 @@ final class CustomCommandClient
         # MESSAGE_CREATE payloads don't have ->member->user assigned - pull it from ->author
         $message->member->user = $message->author;
 
-        $args = mb_split(' +', $withoutPrefix);
+        $args = explode(' +', $withoutPrefix);
         $command = array_shift($args);
 
         if (!is_null($command) && $this->options->caseInsensitiveCommands) {

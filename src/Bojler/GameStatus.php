@@ -172,7 +172,7 @@ class GameStatus #not final because of mocking
     public function preprocessWord(string $word): array
     {
         # Pre-processing word for validity check
-        $word = mb_ereg_replace('[.\'-]', '', $word);
+        $word = preg_replace('/[.\'-]/u', '', $word);
         if ($this->current_lang === 'German') {
             $word = german_letters($word);
         }
