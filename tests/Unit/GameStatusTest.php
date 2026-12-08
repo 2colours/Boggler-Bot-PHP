@@ -55,9 +55,11 @@ describe('wordValidFast', function (): void {
         
                 $mocked_status = Mockery::mock(GameStatus::class)->makePartial();
                 hack_current_language($mocked_status, $language);
+
+                $good_words = [];
         
                 foreach (file(get_wordlist_file($language), FILE_IGNORE_NEW_LINES) as $word) {
-                    /** @disregard type hint on mocked object */
+                    /** @disregard type hint on mocked object @phpstan-ignore method.notFound */
                     if ($mocked_status->wordValidFast($word, $refdict)) {
                         $good_words[] = $word;
                     }
