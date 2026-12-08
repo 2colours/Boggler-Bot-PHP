@@ -7,6 +7,7 @@ use DI\FactoryInterface;
 use Ds\Set;
 use Ragnarok\Fenrir\Discord;
 use Ragnarok\Fenrir\Gateway\Events\MessageCreate;
+use RuntimeException;
 
 use function React\Async\await;
 
@@ -57,7 +58,8 @@ class GameStatus #not final because of mocking
         match (get_class($payload)) {
             CurrentGameData::class => $this->initializeFromCurrent($payload),
             ArchiveGameEntryData::class => $this->initializeFromArchive($payload),
-            NewGamePayload::class => $this->initializeNew($payload)
+            NewGamePayload::class => $this->initializeNew($payload),
+            default => throw new RuntimeException('Invalid payload type (should be unreachable)')
         };
 
         $this->gameSetup();

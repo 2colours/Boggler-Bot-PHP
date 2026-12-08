@@ -224,12 +224,17 @@ function message_reply(Discord $discord, MessageCreate $ctx, string $content): P
 function message_send_same_channel(Discord $discord, MessageCreate $ctx, string|EmbedBuilder $content, ?bool $isFileName = false): PromiseInterface
 {
     $builder = new MessageBuilder();
-    $builder = match (true) {
-        is_string($content) && !$isFileName => $builder->setContent($content),
-        is_string($content) && $isFileName => $builder->addFile(basename($content), file_get_contents($content)),
-        $content instanceof EmbedBuilder => $builder->addEmbed($content),
-        default => throw new RuntimeException('Invalid type for parameter $content.')
-    };
+    
+    if (is_string($content)) {
+        if ($isFileName) {
+            $builder->addFile(basename($content), file_get_contents($content));
+        } else {
+            $builder->setContent($content);
+        }
+    } else {
+        $builder->addEmbed($content);
+    }
+
     return $discord->rest->channel->createMessage($ctx->channel_id, $builder);
 }
 

@@ -69,6 +69,7 @@ describe('progress_bar', function (): void {
         $mocked_status->shouldReceive('getApprovedAmount')->andReturn(252);
 
         foreach (array_map(null, $emoji_scales, $last_symbols) as [$current_scale, $current_symbol]) {
+            /** @phpstan-ignore argument.type */
             $result = progress_bar($config_handler, $mocked_status, $current_scale);
             expect($result)->toBe(str_repeat($current_symbol, $expected_emoji_count));
         }
@@ -82,6 +83,7 @@ describe('progress_bar', function (): void {
         $mocked_status->shouldReceive('getApprovedAmount')->andReturn(0);
 
         foreach (array_map(null, $emoji_scales, $first_symbols) as [$current_scale, $current_symbol]) {
+            /** @phpstan-ignore argument.type */
             $result = progress_bar($config_handler, $mocked_status, $current_scale);
             expect($result)->toBe(str_repeat($current_symbol, $expected_emoji_count));
         }
@@ -97,6 +99,7 @@ describe('progress_bar', function (): void {
         $mocked_status->shouldReceive('getApprovedAmount')->andReturn(42);
 
         foreach ($emoji_scales as $current_index => $current_scale) {
+            /** @phpstan-ignore argument.type */
             $result = progress_bar($config_handler, $mocked_status, $current_scale);
             $expected = str_repeat($last_symbols[$current_index], $expected_full_emoji_count)
                 . $expected_intermediate_emojis[$current_index]
@@ -114,6 +117,7 @@ describe('progress_bar', function (): void {
         $mocked_status->shouldReceive('getApprovedAmount')->andReturn(117);
 
         foreach ($emoji_scales as $current_index => $current_scale) {
+            /** @phpstan-ignore argument.type */
             $result = progress_bar($config_handler, $mocked_status, $current_scale);
             $expected = str_repeat($last_symbols[$current_index], $expected_full_emoji_count)
                 . $expected_intermediate_emojis[$current_index];
@@ -131,6 +135,7 @@ describe('progress_bar', function (): void {
         $mocked_status->shouldReceive('getApprovedAmount')->andReturn(104);
 
         foreach ($emoji_scales as $current_index => $current_scale) {
+            /** @phpstan-ignore argument.type */
             $result = progress_bar($config_handler, $mocked_status, $current_scale);
             $expected = str_repeat($last_symbols[$current_index], $expected_full_emoji_count)
                 . $expected_intermediate_emojis[$current_index]
@@ -148,6 +153,7 @@ describe('progress_bar', function (): void {
         $mocked_status->shouldReceive('getApprovedAmount')->andReturn(6);
 
         foreach ($emoji_scales as $current_index => $current_scale) {
+            /** @phpstan-ignore argument.type */
             $result = progress_bar($config_handler, $mocked_status, $current_scale);
             $expected = $expected_intermediate_emojis[$current_index]
                 . str_repeat($first_symbols[$current_index], $expected_empty_emoji_count);
@@ -181,6 +187,7 @@ describe('current_emoji_version', function(): void {
             $mocked_status = Mockery::mock(GameStatus::class);
             $mocked_status->shouldReceive('lettersSorted')->andReturn($current_test['letters_sorted']);
 
+            /** @phpstan-ignore argument.type */
             $result = current_emoji_version($config_handler, $mocked_status);
 
             expect($result)->toBe($current_test['expected_emoji_bar']);

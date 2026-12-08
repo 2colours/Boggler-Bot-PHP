@@ -11,7 +11,7 @@ readonly class CurrentGameData
         public string $current_lang,
         public string $base_lang,
         public string $planned_lang,
-        public string $max_saved_game
+        public int $max_saved_game
     ) {
     }
 
