@@ -31,6 +31,11 @@
     args:
       chdir: '{{ current_instance }}'
 
+  - name: Run type checks
+    ansible.builtin.shell: composer run type-check
+    args:
+      chdir: '{{ current_instance }}'
+
   - name: Run automated tests
     ansible.builtin.shell: composer run test
     args:
