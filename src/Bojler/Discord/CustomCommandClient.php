@@ -209,7 +209,7 @@ final class CustomCommandClient
 
         $help = $command->getHelp($prefix);
 
-        $embed = new EmbedBuilder($this);
+        $embed = new EmbedBuilder();
         $fullCommandString = implode(' ', $args);
         $embed
             ->setAuthor($this->bot->username, iconUrl: avatar_url($this->bot))
