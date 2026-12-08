@@ -298,11 +298,11 @@ $bot->registerCommand(
 );
 function new_game(Counter $counter, ConfigHandler $config, GameManager $game_manager, PlayerHandler $player, Discord $discord, MessageCreate $ctx): void
 {
-    $game = $game_manager->current_game;
+    $ending_game = $game_manager->current_game;
     # this isn't perfect, but at least it won't display this "found words" always when just having looked at an old game for a second. That would be annoying.
     if ($game_manager->changes_to_save) {
-        await(message_send_same_channel($discord, $ctx, game_highscore($game, $player)));
-        $message = 'All words found in the last game: ' . found_words_output($config, $game) . "\n\n" . instructions($config, $game_manager->planned_lang) . "\n\n";
+        await(message_send_same_channel($discord, $ctx, game_highscore($ending_game, $player)));
+        $message = 'All words found in the last game: ' . found_words_output($config, $ending_game) . "\n\n" . instructions($config, $game_manager->planned_lang) . "\n\n";
         foreach (output_split_cursive($message) as $item) {
             await(message_send_same_channel($discord, $ctx, $item));
         }
@@ -314,9 +314,10 @@ function new_game(Counter $counter, ConfigHandler $config, GameManager $game_man
     $game_manager->newGame();
     $counter->reset();
 
-    $game_number = $game->game_number;
-    $solutions_count = $game->solutions->count();
-    $emoji_version_description = current_emoji_version($config, $game)[0];
+    $starting_game = $game_manager->current_game;
+    $game_number = $starting_game->game_number;
+    $solutions_count = $starting_game->solutions->count();
+    $emoji_version_description = current_emoji_version($config, $starting_game)[0];
     await(message_send_same_channel($discord, $ctx, <<<END
         Game #**$game_number** _($emoji_version_description)_:
         **($solutions_count)** possible approved words
