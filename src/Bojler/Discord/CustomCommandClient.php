@@ -16,6 +16,7 @@ use RuntimeException;
 
 use function Bojler\message_reply;
 use function Bojler\message_send_same_channel;
+use function Bojler\avatar_url;
 use function React\Async\async;
 use function React\Async\await;
 
@@ -173,7 +174,7 @@ final class CustomCommandClient
         }
 
         $embed = new EmbedBuilder()
-            ->setAuthor($this->bot->username, iconUrl: $this->bot->avatar)
+            ->setAuthor($this->bot->username, iconUrl: avatar_url($this->bot))
             ->setTitle($this->bot->username)
             ->setFooter($this->bot->username);
 
@@ -215,7 +216,7 @@ final class CustomCommandClient
         $embed = new EmbedBuilder($this);
         $fullCommandString = implode(' ', $args);
         $embed
-            ->setAuthor($this->bot->username, iconUrl: $this->bot->avatar)
+            ->setAuthor($this->bot->username, iconUrl: avatar_url($this->bot))
             ->setTitle("$prefix$fullCommandString {$help['usage']}")
             ->setDescription($help['longDescription'] ?: $help['description'])
             ->setFooter($this->bot->username);

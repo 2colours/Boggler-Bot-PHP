@@ -5,6 +5,7 @@ namespace Bojler;
 use Ragnarok\Fenrir\Discord;
 use Ragnarok\Fenrir\Gateway\Events\MessageCreate;
 use Ragnarok\Fenrir\Parts\Message;
+use Ragnarok\Fenrir\Parts\User;
 use Ragnarok\Fenrir\Rest\Helpers\Channel\EmbedBuilder;
 use Ragnarok\Fenrir\Rest\Helpers\Channel\MessageBuilder;
 use Ragnarok\Fenrir\Rest\Helpers\Emoji\EmojiBuilder;
@@ -235,4 +236,9 @@ function message_send_same_channel(Discord $discord, MessageCreate $ctx, string|
 function message_react(Discord $discord, Message $ctx, string $reaction): PromiseInterface
 {
     return $discord->rest->channel->createReaction($ctx->channel_id, $ctx->id, new EmojiBuilder()->setId($reaction));
+}
+
+function avatar_url(User $user): string
+{
+    return "https://cdn.discordapp.com/avatars/{$user->id}/{$user->avatar}.png";
 }
